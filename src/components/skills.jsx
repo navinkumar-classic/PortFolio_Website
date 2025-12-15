@@ -18,69 +18,10 @@ import HTML from '../assets/logo/HTML.png'
 import CSS from '../assets/logo/CSS.png'
 import Oracle from '../assets/logo/oracle.jpg'
 
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import {useRef} from "react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import {motion} from "framer-motion";
 
 function Skills() {
-    const skillRef = useRef([]);
-    skillRef.current = [];
 
-    const categoryRef = useRef([]);
-    categoryRef.current = [];
-
-    const addToSkillRefs = (el) => {
-        if (el && !skillRef.current.includes(el)) {
-            skillRef.current.push(el);
-        }
-    };
-
-    const addToCatRefs = (el) => {
-        if (el && !categoryRef.current.includes(el)) {
-            categoryRef.current.push(el);
-        }
-    };
-
-    useGSAP(() => {
-        skillRef.current.forEach((el, index) => {
-            gsap.fromTo(
-                el,
-                { opacity: 0, y: 60 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.4,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: el,
-                        start: 'top 95%',
-                        toggleActions: 'play none none reverse',
-                    },
-                }
-            );
-        });
-
-        categoryRef.current.forEach((el, index) => {
-            gsap.fromTo(
-                el,
-                { opacity: 0, x: -60 },
-                {
-                    opacity: 1,
-                    x: 0,
-                    duration: 0.4,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: el,
-                        start: 'top 95%',
-                        toggleActions: 'play none none reverse',
-                    },
-                }
-            )
-        })
-    }, []);
     const data = [
         {
             name: 'FRONTEND',
@@ -192,17 +133,38 @@ function Skills() {
                 {
                     data.map((item,index) => (
                         <div key = {index} className={`text-xl poppins-regular flex md:flex-row flex-col justify-center  md:px-32 px-8 md:py-10 py-5`}>
-                            <div ref={addToCatRefs} className={`flex-2/5 oswald font-bold md:text-5xl text-4xl md:pb-0 pb-9`}>
+                            <motion.div
+                                className={`flex-2/5 oswald font-bold md:text-5xl text-4xl md:pb-0 pb-9`}
+                                initial={{ x: -100, opacity: 0 }}
+                                whileInView={{ x: 0, opacity: 1 }}
+                                transition={{
+                                    type: "spring",
+                                    stiffness: 80,
+                                    damping: 8,
+                                    mass: 0.5
+                                }}
+                            >
                                 {item.name}
-                            </div>
+                            </motion.div>
 
                             <div className={`flex-3/5 flex flex-wrap poppins-regular md:text-2xl text-xl md:ml-10 ml-0`}>
                                 {
                                     item.tools.map((item,index) => (
-                                        <div ref={addToSkillRefs} key = {index} className={`flex justify-center items-center m-1 pb-5 pr-5`}>
+                                        <motion.div
+                                            key = {index}
+                                            className={`flex justify-center items-center m-1 pb-5 pr-5`}
+                                            initial={{ y: 100, opacity: 0 }}
+                                            whileInView={{ y: 0, opacity: 1 }}
+                                            transition={{
+                                                type: "spring",
+                                                stiffness: 80,
+                                                damping: 8,
+                                                mass: 0.5
+                                            }}
+                                        >
                                             <img src={item.image} alt={`i`} className={`w-8 h-8`}/> &nbsp;&nbsp;
                                             {item.name}
-                                        </div>
+                                        </motion.div>
                                     ))
                                 }
                             </div>
