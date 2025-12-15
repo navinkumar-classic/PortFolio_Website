@@ -12,37 +12,9 @@ import VIT from '../assets/logo/vit.png'
 import Anadata from '../assets/logo/anadata.png'
 import WorkIcon from '@mui/icons-material/Work';
 
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import {motion} from "framer-motion"
 
 function TimeLine() {
-    const timelineRefs = useRef([]);
-
-    const addToRefs = (el) => {
-        if (el && !timelineRefs.current.includes(el)) {
-            timelineRefs.current.push(el);
-        }
-    };
-
-    useGSAP(() => {
-        timelineRefs.current.forEach((item, index) => {
-            gsap.from(item, {
-                opacity: 0,
-                y: 90,
-                duration: 0.3,
-                delay: index * 0.1,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: item,
-                    start: 'top 85%',
-                    toggleActions: 'play none none reverse',
-                },
-            });
-        });
-    }, []);
 
     const data = [
         {
@@ -95,17 +67,30 @@ function TimeLine() {
             <Timeline position="alternate" sx={{px: '0', mx: '0'}}>
                 {
                     data.map((item, index) => (
-                        <TimelineItem key={index} ref={addToRefs} sx={{mx:'0',px: '0'}}>
+                        <TimelineItem key={index} sx={{mx:'0',px: '0'}}>
                             <TimelineOppositeContent
                                 sx={{ m: 'auto 0', mx: '0' }}
                                 align="right"
                                 variant="body2"
                                 color="text.secondary"
                             >
-                                <div className={`text-lg poppins-regular-italic text-gray-400 tracking-wide leading-9`}>
+                                <motion.div
+                                    className={`text-lg poppins-regular-italic text-gray-400 tracking-wide leading-9`}
+                                    initial={{ y: 100, opacity: 0 }}
+                                    whileInView={{ y: 0, opacity: 1 }}
+                                    transition={{
+                                        type: "spring",
+                                        stiffness: 80,
+                                        damping: 8,
+                                        mass: 0.5
+                                    }}
+                                    viewport={{
+                                        once: true
+                                    }}
+                                >
                                     <img src={item.ins_image} alt="logo" className={`${index%2 === 0 ? 'ml-auto sm:mr-4 mr-1': 'mr-auto sm:ml-4 ml-1'} md:h-26 h-16`}/>
                                     <div className={`mt-2 md:text-lg sm:text-sm text-xs`}>{item.date}</div>
-                                </div>
+                                </motion.div>
                             </TimelineOppositeContent>
                             <TimelineSeparator>
                                 <TimelineConnector sx={{ bgcolor: item.linecolor }}/>
@@ -115,11 +100,24 @@ function TimeLine() {
                                 <TimelineConnector sx={{ bgcolor: item.linecolor}}/>
                             </TimelineSeparator>
                             <TimelineContent sx={{ py: '12px', mx: '0px'}}>
-                                <div className={`pb-14`}>
+                                <motion.div
+                                    className={`pb-14`}
+                                    initial={{ y: 100, opacity: 0 }}
+                                    whileInView={{ y: 0, opacity: 1 }}
+                                    transition={{
+                                        type: "spring",
+                                        stiffness: 80,
+                                        damping: 8,
+                                        mass: 0.5
+                                    }}
+                                    viewport={{
+                                        once: true
+                                    }}
+                                >
                                     <div className={`md:text-2xl sm:text-xl text-sm poppins-medium tracking-wide`}>{item.title}</div>
                                     <div className={`md:text-lg sm:text-sm text-xs poppins-regular-italic text-gray-400 tracking-wide`}>{item.institution}</div>
                                     <div className={`md:text-xl sm:text-lg text-xs poppins-medium pt-5 tracking-wide`}>{item.result}</div>
-                                </div>
+                                </motion.div>
                             </TimelineContent>
                         </TimelineItem>
                     ))
